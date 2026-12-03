@@ -143,8 +143,8 @@ function Home() {
 
       {/* MARQUEE strip */}
       <section className="bg-mustard text-charcoal py-3.5 sm:py-4 border-y-2 border-charcoal overflow-hidden shadow-sm">
-        <div className="flex marquee-track whitespace-nowrap font-display text-xl sm:text-2xl font-black uppercase tracking-wider">
-          {Array.from({ length: 4 }).map((_, i) => (
+        <div className="flex marquee-track w-max whitespace-nowrap font-display text-xl sm:text-2xl font-black uppercase tracking-wider">
+          {Array.from({ length: 2 }).map((_, i) => (
             <div key={i} className="flex gap-8 sm:gap-10 px-5 shrink-0 items-center">
               {displayMarquee.map((w: string, j: number) => (
                 <span key={j} className={w === "★" ? "text-charcoal/80 text-lg sm:text-xl font-sans" : "hover:text-coral transition-colors"}>
