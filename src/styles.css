@@ -192,7 +192,7 @@
 
 /* Marquee */
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee-track { animation: marquee 7s linear infinite; }
+.marquee-track { animation: marquee 14s linear infinite; }
 
 @keyframes bulb-glow {
   0%,100% { filter: drop-shadow(0 0 6px color-mix(in oklab, var(--amber-glow) 60%, transparent)); opacity: .92; }
