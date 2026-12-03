@@ -74,16 +74,22 @@ function GalleryPage() {
           return (
             <button
               key={p.src + i}
-              onClick={() => setZoom(p.src)}
+              onClick={() => p.src && setZoom(p.src)}
               className="mb-5 sm:mb-6 group block w-full break-inside-avoid relative rounded-2xl overflow-hidden shadow-[3px_3px_0px_#1a1a1a] hover:shadow-[6px_6px_0px_#f26b5b] border-2 border-charcoal bg-mustard hover:-translate-y-1.5 transition-all duration-300 text-left focus:outline-none focus:ring-2 focus:ring-coral"
               style={{ transform: `rotate(${rotation}deg)` }}
             >
-              <img
-                src={p.src}
-                alt={p.caption}
-                loading="lazy"
-                className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
-              />
+              {p.src ? (
+                <img
+                  src={p.src}
+                  alt={p.caption}
+                  loading="lazy"
+                  className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <div className="w-full aspect-[4/3] bg-mustard/60 flex items-center justify-center text-charcoal/40 text-xs font-medium uppercase tracking-wider">
+                  Empty slot
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
                 <div>
                   <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-coral text-white mb-1.5 shadow-sm">

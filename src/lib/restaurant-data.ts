@@ -93,7 +93,6 @@ export type RestaurantData = {
   heroHeadlineSince: string; // The "since YEAR" script annotation on h1
   heroSubcopy: string;
   heroStats: string[];       // Small stat pills below CTA buttons
-  heroStats: string[];       // Small stat pills below CTA buttons
   heroCollagePhotos: [string, string]; // 2 collage photo URLs
   heroCollageAlts: [string, string];
   heroCollageAnnotation: string; // Handwritten annotation on the collage
@@ -206,7 +205,7 @@ export const defaultRestaurantData: RestaurantData = {
   ],
 
   // Story teaser
-  storyTeaserPhoto: "/photos/img4.jpg",
+  storyTeaserPhoto: "",
   storyTeaserPhotoAlt: "Red velvet lounge seating at The Litup Cafe",
   storyTeaserScriptLabel: "the story so far",
   storyTeaserPrefix: "Years of",
@@ -636,17 +635,17 @@ export const defaultRestaurantData: RestaurantData = {
     { src: "/photos/photo_56.jpeg", cat: "food_drinks", caption: "Malai Chicken Tikka" },
     
     // ambience
-    { src: "/photos/photo_01.jpeg", cat: "ambience", caption: "The Cozy Lounge Booth" },
-    { src: "/photos/photo_02.jpeg", cat: "ambience", caption: "Neon Glow & Velvet Corners" },
-    { src: "/photos/photo_03.jpeg", cat: "ambience", caption: "Litup Evening Atmosphere" },
-    { src: "/photos/photo_06.jpeg", cat: "ambience", caption: "The Litup Bar Area" },
+    { src: "", cat: "ambience", caption: "The Cozy Lounge Booth" },
+    { src: "", cat: "ambience", caption: "Neon Glow & Velvet Corners" },
+    { src: "", cat: "ambience", caption: "Litup Evening Atmosphere" },
+    { src: "", cat: "ambience", caption: "The Litup Bar Area" },
     { src: "/photos/photo_43.jpeg", cat: "ambience", caption: "Live DJ Console" },
-    { src: "/photos/img1.jpg", cat: "ambience", caption: "Plush Velvet Seating" },
-    { src: "/photos/img4.jpg", cat: "ambience", caption: "Relax & Unwind" },
+    { src: "", cat: "ambience", caption: "Plush Velvet Seating" },
+    { src: "", cat: "ambience", caption: "Relax & Unwind" },
 
     // party
-    { src: "/photos/photo_08.jpeg", cat: "party", caption: "Birthday Decorations" },
-    { src: "/photos/photo_10.jpeg", cat: "party", caption: "Party Vibes" },
+    { src: "", cat: "party", caption: "Birthday Decorations" },
+    { src: "", cat: "party", caption: "Party Vibes" },
     { src: "/photos/photo_36.jpeg", cat: "party", caption: "Birthday Celebrations" },
     { src: "/photos/photo_38.jpeg", cat: "party", caption: "Neon Party Lights" },
     { src: "/photos/party1.webp", cat: "party", caption: "Birthday Bash at Litup" },
@@ -665,11 +664,11 @@ export const defaultRestaurantData: RestaurantData = {
   homepageGalleryPhotos: [
     "/photos/photo_20.jpeg",
     "/photos/photo_16.jpeg",
-    "/photos/photo_01.jpeg",
+    "",
     "/photos/photo_15.jpeg",
     "/photos/party1.webp",
     "/photos/photo_23.jpeg",
-    "/photos/photo_06.jpeg",
+    "",
     "/photos/photo_52.jpeg",
     "/photos/photo_38.jpeg",
     "/photos/photo_32.jpeg",

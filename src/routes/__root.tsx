@@ -8,7 +8,7 @@ import {
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import appCss from "../styles.css?url";
@@ -208,32 +208,54 @@ function GlobalLoadingScreen({
 
 function CircleTransition() {
   const [phase, setPhase] = useState<'idle' | 'closing' | 'opening'>('idle');
+  const phaseRef = useRef<'idle' | 'closing' | 'opening'>('idle');
   const router = useRouter();
 
   useEffect(() => {
+    let closeTimer: ReturnType<typeof setTimeout> | undefined;
+    let openTimer: ReturnType<typeof setTimeout> | undefined;
+    let cancelled = false;
+
+    const setTransitionPhase = (next: 'idle' | 'closing' | 'opening') => {
+      phaseRef.current = next;
+      setPhase(next);
+    };
+
     const handleNav = (e: CustomEvent) => {
       const { path } = e.detail;
-      if (phase !== 'idle') return;
+      if (phaseRef.current !== 'idle') return;
 
-      setPhase('closing');
+      setTransitionPhase('closing');
 
-      setTimeout(() => {
-        window.scrollTo(0, 0);
-        if (router.state.location.pathname !== path) {
-           router.navigate({ to: path });
+      closeTimer = setTimeout(async () => {
+        try {
+          if (router.state.location.pathname !== path) {
+            await router.navigate({ to: path });
+          }
+        } catch {
+          // Ensure overlay still opens even if navigation fails or is cancelled
         }
+        if (cancelled) return;
 
-        setPhase('opening');
-
-        setTimeout(() => {
-          setPhase('idle');
-        }, 700);
+        window.scrollTo(0, 0);
+        requestAnimationFrame(() => {
+          if (cancelled) return;
+          setTransitionPhase('opening');
+          openTimer = setTimeout(() => {
+            if (!cancelled) setTransitionPhase('idle');
+          }, 700);
+        });
       }, 600);
     };
 
     window.addEventListener('nav-click', handleNav as EventListener);
-    return () => window.removeEventListener('nav-click', handleNav as EventListener);
-  }, [router, phase]);
+    return () => {
+      cancelled = true;
+      if (closeTimer) clearTimeout(closeTimer);
+      if (openTimer) clearTimeout(openTimer);
+      window.removeEventListener('nav-click', handleNav as EventListener);
+    };
+  }, [router]);
 
   if (phase === 'idle') return null;
 

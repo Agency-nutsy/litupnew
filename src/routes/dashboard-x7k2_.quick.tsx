@@ -738,23 +738,23 @@ function QuickAdminForm({ initialData }: { initialData: RestaurantData }) {
               </div>
             </div>
 
-            {/* Hero Collage Photos (3 Images) */}
+            {/* Hero Collage Photos (2 Images) */}
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
                 <div>
                   <Label className="text-slate-300 text-xs font-semibold uppercase tracking-wider">
-                    Hero Collage Photos (3 Images)
+                    Hero Collage Photos (2 Images)
                   </Label>
                   <p className="text-xs text-slate-500">
-                    Upload or replace the 3 featured photos displayed in the collage on the right of the homepage hero.
+                    Upload or replace the 2 featured photos displayed in the collage on the right of the homepage hero.
                   </p>
                 </div>
                 <span className="text-[10px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-full">
-                  3 Photos
+                  2 Photos
                 </span>
               </div>
 
-              <div className="grid sm:grid-cols-3 gap-4">
+              <div className="grid sm:grid-cols-2 gap-4">
                 <PhotoUpload
                   label="Photo 1 (Tall Portrait / Top Right)"
                   help="Main tall photo at the top right"
@@ -763,41 +763,23 @@ function QuickAdminForm({ initialData }: { initialData: RestaurantData }) {
                   placeholder="/uploads/hero-1.jpg or /photos/3.webp"
                   value={data.heroCollagePhotos?.[0] ?? ""}
                   onChange={(url) => {
-                    const next: [string, string, string] = [
+                    const next: [string, string] = [
                       url,
                       data.heroCollagePhotos?.[1] ?? "",
-                      data.heroCollagePhotos?.[2] ?? "",
                     ];
                     setData({ ...data, heroCollagePhotos: next });
                   }}
                 />
                 <PhotoUpload
-                  label="Photo 2 (Tilted Shot / Middle Left)"
-                  help="Horizontal photo tilted left"
+                  label="Photo 2 (Bottom Landscape / Bottom Right)"
+                  help="Featured wide photo at the bottom"
                   buttonLabel="Upload Photo 2"
                   emptyLabel="No photo"
-                  placeholder="/uploads/hero-2.jpg or /photos/2.webp"
+                  placeholder="/uploads/hero-2.jpg or /photos/1.webp"
                   value={data.heroCollagePhotos?.[1] ?? ""}
                   onChange={(url) => {
-                    const next: [string, string, string] = [
+                    const next: [string, string] = [
                       data.heroCollagePhotos?.[0] ?? "",
-                      url,
-                      data.heroCollagePhotos?.[2] ?? "",
-                    ];
-                    setData({ ...data, heroCollagePhotos: next });
-                  }}
-                />
-                <PhotoUpload
-                  label="Photo 3 (Bottom Landscape / Bottom Right)"
-                  help="Featured wide photo at the bottom"
-                  buttonLabel="Upload Photo 3"
-                  emptyLabel="No photo"
-                  placeholder="/uploads/hero-3.jpg or /photos/1.webp"
-                  value={data.heroCollagePhotos?.[2] ?? ""}
-                  onChange={(url) => {
-                    const next: [string, string, string] = [
-                      data.heroCollagePhotos?.[0] ?? "",
-                      data.heroCollagePhotos?.[1] ?? "",
                       url,
                     ];
                     setData({ ...data, heroCollagePhotos: next });
@@ -965,7 +947,7 @@ function QuickAdminForm({ initialData }: { initialData: RestaurantData }) {
                     </div>
                   </div>
 
-                  {/* Right Column: Hero Collage Preview with the 3 Photos */}
+                  {/* Right Column: Hero Collage Preview with the 2 Photos */}
                   <div className="lg:col-span-5 relative h-64 sm:h-72 w-full">
                     {/* Photo 1: Top Right */}
                     <div className="absolute top-0 right-2 w-32 sm:w-40 h-44 sm:h-52 rounded-md overflow-hidden shadow-xl rotate-[4deg] bg-slate-200 border-2 border-white">
@@ -980,14 +962,6 @@ function QuickAdminForm({ initialData }: { initialData: RestaurantData }) {
                       <img
                         src={data.heroCollagePhotos?.[1] || "/photos/2.webp"}
                         alt="Hero Collage 2"
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-                    {/* Photo 3: Bottom Right */}
-                    <div className="absolute bottom-2 right-4 w-40 sm:w-48 h-32 sm:h-40 rounded-md overflow-hidden shadow-2xl rotate-[2deg] bg-slate-200 border-2 border-white">
-                      <img
-                        src={data.heroCollagePhotos?.[2] || "/photos/1.webp"}
-                        alt="Hero Collage 3"
                         className="h-full w-full object-cover"
                       />
                     </div>

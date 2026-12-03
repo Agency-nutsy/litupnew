@@ -70,7 +70,7 @@ function Home() {
     <>
       {/* HERO — typographic-led, asymmetric, with collage of real photos */}
       <section className="relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-6 pb-12 lg:pt-10 lg:pb-16">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-6 pb-12 lg:pt-16 lg:pb-24">
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 fade-up">
               <div className="flex items-center gap-3 text-sm font-medium">
@@ -107,17 +107,17 @@ function Home() {
             {/* Collage */}
             <div className="lg:col-span-5 relative h-[460px] sm:h-[500px] lg:h-[560px] mt-8 lg:mt-0">
               
-              {/* Image 1 - Top Right */}
-              <div className="absolute top-0 right-0 sm:top-4 sm:right-8 w-56 sm:w-80 h-56 sm:h-80 rounded-full overflow-hidden shadow-xl ring-8 ring-cream/50 z-20 group">
+              {/* Image 1 - Top Right (Mobile: w-56 h-56 | Desktop: 295px) */}
+              <div className="absolute top-0 right-0 sm:top-4 sm:right-8 lg:top-1 lg:right-[-12px] w-56 sm:w-80 lg:w-[295px] h-56 sm:h-80 lg:h-[295px] rounded-full overflow-hidden shadow-xl ring-8 ring-cream/50 z-20 group">
                 <img src={heroCollagePhotos[0]} alt={heroCollageAlts[0]} className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-700" />
               </div>
 
-              {/* Image 2 - Bottom Left */}
-              <div className="absolute bottom-12 left-0 sm:bottom-8 sm:left-4 w-64 sm:w-96 h-64 sm:h-96 rounded-full overflow-hidden shadow-2xl ring-8 ring-cream/50 z-30 group">
+              {/* Image 2 - Bottom Left (Mobile: w-64 h-64 | Desktop: 332px) */}
+              <div className="absolute bottom-12 left-0 sm:bottom-8 sm:left-4 lg:bottom-6 lg:left-[30px] w-64 sm:w-96 lg:w-[332px] h-64 sm:h-96 lg:h-[332px] rounded-full overflow-hidden shadow-2xl ring-8 ring-cream/50 z-30 group">
                 <img src={heroCollagePhotos[1]} alt={heroCollageAlts[1]} className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-700" />
               </div>
 
-              <div className="absolute bottom-4 left-16 hidden lg:block font-script text-sage text-2xl rotate-[-8deg] z-40">
+              <div className="absolute bottom-2 left-14 lg:left-[60px] hidden lg:block font-script text-sage text-2xl rotate-[-8deg] z-40">
                 {heroCollageAnnotation}
               </div>
             </div>
@@ -153,7 +153,13 @@ function Home() {
       <section className="mx-auto max-w-7xl px-5 sm:px-8 py-24 grid md:grid-cols-12 gap-12 items-center">
         <div className="md:col-span-5 relative">
           <div className="absolute -top-6 -left-6 w-24 h-24 stripe-pillar rounded-md -z-10" />
-          <img src={storyTeaserPhoto} alt={storyTeaserPhotoAlt} className="rounded-md shadow-2xl w-full" />
+          {storyTeaserPhoto ? (
+            <img src={storyTeaserPhoto} alt={storyTeaserPhotoAlt} className="rounded-md shadow-2xl w-full" />
+          ) : (
+            <div className="rounded-md shadow-2xl w-full aspect-[4/3] bg-mustard/40 border-2 border-dashed border-charcoal/20 flex items-center justify-center text-charcoal/40 text-xs font-medium uppercase tracking-wider">
+              Empty photo slot
+            </div>
+          )}
         </div>
         <div className="md:col-span-7">
           <p className="font-script text-coral text-3xl">{storyTeaserScriptLabel}</p>

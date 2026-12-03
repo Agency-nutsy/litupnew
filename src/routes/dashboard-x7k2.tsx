@@ -517,14 +517,14 @@ function AdminForm({ initialData }: { initialData: RestaurantData }) {
             </div>
 
             <Separator className="border-slate-800" />
-            <SectionTitle>Collage Photos (3 images)</SectionTitle>
-            {([0, 1, 2] as const).map((i) => (
+            <SectionTitle>Collage Photos (2 images)</SectionTitle>
+            {([0, 1] as const).map((i) => (
               <div key={i} className="space-y-2 p-4 bg-slate-900 rounded-lg">
                 <p className="text-sm font-medium text-slate-300">Photo {i + 1}</p>
                 <PhotoUpload
                   value={form.heroCollagePhotos[i]}
                   onChange={(url) => {
-                    const photos = [...form.heroCollagePhotos] as [string, string, string];
+                    const photos = [...form.heroCollagePhotos] as [string, string];
                     photos[i] = url;
                     set("heroCollagePhotos", photos);
                   }}
@@ -533,7 +533,7 @@ function AdminForm({ initialData }: { initialData: RestaurantData }) {
                   <Input
                     value={form.heroCollageAlts[i]}
                     onChange={(e) => {
-                      const alts = [...form.heroCollageAlts] as [string, string, string];
+                      const alts = [...form.heroCollageAlts] as [string, string];
                       alts[i] = e.target.value;
                       set("heroCollageAlts", alts);
                     }}
