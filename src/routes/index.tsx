@@ -39,28 +39,35 @@ function Home() {
     socialLinks,
   } = data;
 
-  // Moving marquee strip: displays the 5 custom dishes entered in CMS with star separators
+  // Moving marquee strip: combines custom dishes and marquee highlights from CMS with star separators
   const displayMarquee = useMemo(() => {
-    let dishes: string[] = [];
+    const combined: string[] = [];
+    const seen = new Set<string>();
 
-    // 1. Prefer custom marqueeDishes if set
+    const addUnique = (raw?: string) => {
+      const val = raw?.trim();
+      if (!val || val === "★") return;
+      const key = val.toUpperCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        combined.push(key);
+      }
+    };
+
     if (data.marqueeDishes && data.marqueeDishes.length > 0) {
-      dishes = data.marqueeDishes.filter((d) => Boolean(d && d.trim().length > 0));
+      data.marqueeDishes.forEach(addUnique);
+    }
+    if (data.marqueeItems && data.marqueeItems.length > 0) {
+      data.marqueeItems.forEach(addUnique);
     }
 
-    // 2. Fallback to extracting non-star items from marqueeItems
-    if (dishes.length === 0 && data.marqueeItems && data.marqueeItems.length > 0) {
-      dishes = data.marqueeItems.filter((item) => Boolean(item && item.trim().length > 0 && item !== "★"));
-    }
-
-    // 3. Fallback default 5 dishes matching the attached image
-    if (dishes.length === 0) {
-      dishes = ["KitKat Shake", "Steamy Momos", "Watermelon Mojito", "Brownie Fudge", "Cheesy Burgers"];
+    if (combined.length === 0) {
+      ["KitKat Shake", "Steamy Momos", "Watermelon Mojito", "Brownie Fudge", "Cheesy Burgers"].forEach(addUnique);
     }
 
     const itemsWithStars: string[] = [];
-    dishes.forEach((dish) => {
-      itemsWithStars.push(dish.trim().toUpperCase());
+    combined.forEach((item) => {
+      itemsWithStars.push(item);
       itemsWithStars.push("★");
     });
     return itemsWithStars;

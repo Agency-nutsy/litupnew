@@ -193,7 +193,9 @@ export const defaultRestaurantData: RestaurantData = {
   marqueeItems: [
     "HUDSON LANE'S FINEST",
     "LIVE DJ WEEKENDS",
-    "SIGNATURE MOCKTAILS",
+    "THICK OREO SHAKES",
+    "STEAMY MOMOS",
+    "PARTY & BIRTHDAY LOUNGE",
     "CRAZY GOOD PIZZA",
   ],
   marqueeDishes: [
