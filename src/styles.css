@@ -5,11 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * The Litup Cafe — Design System
- * Palette pulled directly from the cafe photos: warm whitewashed brick,
- * mustard-yellow striped pillars, charcoal beams, sage hanging plants,
- * sticky-note pink/coral wishes wall, and amber Edison-bulb glow.
- * Personality: graffiti, scribble, college-hangout — NOT minimalist espresso bar.
+ * The Litup Cafe — Design System (Neon Lounge Theme)
+ * Palette & atmosphere pulled from the real cafe interior:
+ * deep lounge charcoal (#0D0A0B), vibrant neon orange (#FF6B00),
+ * neon green vertical wall LEDs (#22C55E), and warm ivory text.
  */
 
 @theme inline {
@@ -67,33 +66,33 @@
 :root {
   --radius: 0.5rem;
 
-  /* Brand palette — extracted from cafe photos */
-  --cream: oklch(0.965 0.012 85);          /* whitewashed brick */
-  --mustard: oklch(0.82 0.17 86);          /* yellow striped pillars */
-  --coral: oklch(0.68 0.21 32);            /* sticky-note + balloon red-orange */
-  --sage: oklch(0.62 0.11 145);            /* hanging pothos plants */
-  --charcoal: oklch(0.22 0.015 60);        /* ceiling beams + chalkboard */
-  --ink: oklch(0.18 0.01 60);              /* hand-drawn ink */
-  --amber-glow: oklch(0.78 0.14 70);       /* Edison bulb warm light */
+  /* Brand palette — Neon Lounge (matching real cafe interior & reference mockups) */
+  --cream: #f7f3ed;                        /* crisp warm ivory text */
+  --mustard: #ff6b00;                      /* signature neon orange (CTAs, marquee, prices) */
+  --coral: #ff5500;                        /* vibrant orange-red accents & script labels */
+  --sage: #39e664;                         /* vertical neon green wall LEDs */
+  --charcoal: #0d0a0b;                     /* deep warm lounge charcoal */
+  --ink: #0d0a0b;                          /* dark ink on orange buttons & sticky notes */
+  --amber-glow: #ff8c24;                   /* warm Edison & DJ booth glow */
 
-  --background: var(--cream);
-  --foreground: var(--ink);
-  --card: oklch(0.985 0.008 85);
-  --card-foreground: var(--ink);
+  --background: var(--charcoal);
+  --foreground: var(--cream);
+  --card: #161113;
+  --card-foreground: var(--cream);
   --popover: var(--card);
-  --popover-foreground: var(--ink);
+  --popover-foreground: var(--cream);
   --primary: var(--mustard);
   --primary-foreground: var(--ink);
-  --secondary: var(--charcoal);
+  --secondary: #1e171a;
   --secondary-foreground: var(--cream);
-  --muted: oklch(0.93 0.012 80);
-  --muted-foreground: oklch(0.45 0.02 60);
+  --muted: #1e171a;
+  --muted-foreground: #b8afa6;
   --accent: var(--coral);
   --accent-foreground: var(--cream);
-  --destructive: oklch(0.55 0.22 27);
+  --destructive: #ef4444;
   --destructive-foreground: var(--cream);
-  --border: oklch(0.88 0.015 75);
-  --input: oklch(0.92 0.012 80);
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.14);
   --ring: var(--mustard);
 
   --font-display: "Bowlby One", "Archivo Black", Impact, sans-serif;
@@ -131,9 +130,10 @@
     color: var(--color-foreground);
     font-family: var(--font-body);
     background-image:
-      radial-gradient(at 8% 12%, color-mix(in oklab, var(--mustard) 14%, transparent), transparent 45%),
-      radial-gradient(at 90% 6%, color-mix(in oklab, var(--coral) 10%, transparent), transparent 40%),
-      radial-gradient(at 50% 95%, color-mix(in oklab, var(--sage) 10%, transparent), transparent 50%);
+      radial-gradient(ellipse 45% 40% at 6% 25%, rgba(57, 230, 100, 0.09), transparent 70%),
+      radial-gradient(ellipse 45% 40% at 94% 30%, rgba(57, 230, 100, 0.08), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 20% 80%, rgba(255, 107, 0, 0.12), transparent 70%),
+      radial-gradient(ellipse 50% 45% at 85% 85%, rgba(225, 29, 72, 0.12), transparent 70%);
     background-attachment: fixed;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
@@ -143,25 +143,26 @@
 
 /* Hand-drawn marker underline */
 .marker-underline {
-  background-image: linear-gradient(transparent 65%, color-mix(in oklab, var(--mustard) 80%, transparent) 65%, color-mix(in oklab, var(--mustard) 80%, transparent) 92%, transparent 92%);
+  background-image: linear-gradient(transparent 80%, var(--mustard) 80%, var(--mustard) 94%, transparent 94%);
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  padding: 0 0.15em;
+  padding: 0 0.08em;
 }
 
-/* Diagonal mustard/charcoal stripe — the pillar motif */
+/* Diagonal neon orange & dark charcoal stripe */
 .stripe-pillar {
   background-image: repeating-linear-gradient(
     135deg,
     var(--mustard) 0 14px,
-    var(--charcoal) 14px 28px
+    #1c1416 14px 28px
   );
 }
 
 /* Sticky-note wall paper */
 .sticky-note {
-  background: color-mix(in oklab, var(--mustard) 60%, white);
-  box-shadow: 2px 3px 0 rgba(0,0,0,0.08);
+  background: linear-gradient(145deg, #ffb347 0%, #ff8c24 100%);
+  color: var(--ink);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.45);
   transform: rotate(var(--rot, -2deg));
   transition: transform .25s ease;
 }
@@ -173,8 +174,8 @@
   position: absolute; inset: 0;
   pointer-events: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  opacity: .35;
-  mix-blend-mode: multiply;
+  opacity: .12;
+  mix-blend-mode: soft-light;
 }
 
 /* Tape corner */
@@ -220,3 +221,6 @@
 .veg-dot::after { content:""; position:absolute; inset:2px; background:#3a7d2c; border-radius:999px; }
 .nonveg-dot { color: #b3261e; }
 .nonveg-dot::after { content:""; position:absolute; inset:2px; background:#b3261e; border-radius:999px; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

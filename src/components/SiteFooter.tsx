@@ -37,7 +37,7 @@ export function SiteFooter({
   const nameFirst = nameParts.length > 0 ? nameParts.join(" ") : trimmedName;
 
   return (
-    <footer className="mt-24 bg-charcoal text-cream">
+    <footer className="relative z-10 mt-24 bg-[#120d0f] text-cream border-t border-orange-500/20">
       <div className="h-3 stripe-pillar" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8 py-14 grid gap-12 md:grid-cols-4">
         <div className="md:col-span-2">

@@ -173,11 +173,11 @@ export const defaultRestaurantData: RestaurantData = {
   mapsEmbedQuery: "The+Litup+Cafe+Hudson+Lane",
 
   // Hero
-  heroLocationBadge: "Hudson Lane · open till 11:30 PM",
+  heroLocationBadge: "Hudson Lane · BYOB Friendly · open till 11:30 PM",
   heroHeadline: ["Cozy vibes.", "Great food.", "Neon nights."],
   heroHeadlineSince: "since 2018",
   heroSubcopy:
-    "Located in the heart of Hudson Lane, The Litup Cafe is your ultimate destination for mouth-watering dishes, signature mocktails, and a vibrant, neon-lit atmosphere perfect for parties and casual hangouts.",
+    "Located in the heart of Hudson Lane, The Litup Cafe is your ultimate destination for mouth-watering dishes, signature mocktails, and a vibrant, neon-lit atmosphere perfect for parties, BYOB (Bring Your Own Booze) nights, and casual hangouts.",
   heroStats: [],
   heroCollagePhotos: [
     "/photos/photo_57.jpeg", 
@@ -185,13 +185,14 @@ export const defaultRestaurantData: RestaurantData = {
   ],
   heroCollageAlts: [
     "Creamy Pasta", 
-    "Stuffed Garlic Bread Sticks",
+    "Signature Neon Mocktail",
   ],
   heroCollageAnnotation: "Good times!",
 
   // Marquee
   marqueeItems: [
     "HUDSON LANE'S FINEST",
+    "BYOB — BRING YOUR OWN BOOZE",
     "LIVE DJ WEEKENDS",
     "THICK OREO SHAKES",
     "STEAMY MOMOS",
@@ -207,8 +208,8 @@ export const defaultRestaurantData: RestaurantData = {
   ],
 
   // Story teaser
-  storyTeaserPhoto: "",
-  storyTeaserPhotoAlt: "Red velvet lounge seating at The Litup Cafe",
+  storyTeaserPhoto: "/photos/cafe-lounge-2.jpg",
+  storyTeaserPhotoAlt: "Neon lounge seating, green LED walls and gold DJ booth at The Litup Cafe",
   storyTeaserScriptLabel: "the story so far",
   storyTeaserPrefix: "Years of",
   storyTeaserH2: ["memorable", "nights out."],
@@ -637,8 +638,8 @@ export const defaultRestaurantData: RestaurantData = {
     { src: "/photos/photo_56.jpeg", cat: "food_drinks", caption: "Malai Chicken Tikka" },
     
     // ambience
-    { src: "", cat: "ambience", caption: "The Cozy Lounge Booth" },
-    { src: "", cat: "ambience", caption: "Neon Glow & Velvet Corners" },
+    { src: "/photos/cafe-lounge-1.jpg", cat: "ambience", caption: "Neon Lounge & Striped Sofas" },
+    { src: "/photos/cafe-lounge-2.jpg", cat: "ambience", caption: "DJ Booth & Party Lights" },
     { src: "", cat: "ambience", caption: "Litup Evening Atmosphere" },
     { src: "", cat: "ambience", caption: "The Litup Bar Area" },
     { src: "/photos/photo_43.jpeg", cat: "ambience", caption: "Live DJ Console" },
@@ -666,11 +667,9 @@ export const defaultRestaurantData: RestaurantData = {
   homepageGalleryPhotos: [
     "/photos/photo_20.jpeg",
     "/photos/photo_16.jpeg",
-    "",
     "/photos/photo_15.jpeg",
     "/photos/party1.webp",
     "/photos/photo_23.jpeg",
-    "",
     "/photos/photo_52.jpeg",
     "/photos/photo_38.jpeg",
     "/photos/photo_32.jpeg",
@@ -679,11 +678,11 @@ export const defaultRestaurantData: RestaurantData = {
 
   // Footer
   footerTagline: "Good vibes since 2018",
-  footerBody: "Gather your friends, enjoy massive sizzlers, and make memories in Hudson Lane under the neon lights.",
+  footerBody: "Gather your friends, bring your own booze, enjoy massive sizzlers, and make memories in Hudson Lane under the neon lights.",
 
   // SEO
   seoMeta: {
-    home: { title: "The Litup Cafe - Hudson Lane", description: "Good Food, Great Vibes" },
+    home: { title: "The Litup Cafe - Hudson Lane", description: "BYOB (Bring Your Own Booze) cafe in Hudson Lane — great food, neon vibes, sizzlers, and party nights." },
     menu: { title: "Menu | The Litup Cafe", description: "Explore our menu" },
     about: { title: "About Us | The Litup Cafe", description: "Our story" },
     contact: { title: "Contact | The Litup Cafe", description: "Get in touch" },

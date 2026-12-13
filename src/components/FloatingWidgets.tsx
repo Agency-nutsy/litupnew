@@ -12,7 +12,7 @@ export function FloatingWidgets({ mapsLink, whatsappNumber }: FloatingWidgetsPro
         href={mapsLink}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center justify-center w-14 h-14 bg-charcoal text-cream rounded-full shadow-lg hover:scale-110 transition-transform hover:bg-mustard hover:text-charcoal"
+        className="flex items-center justify-center w-14 h-14 bg-[#161113] border-2 border-orange-500/60 text-cream rounded-full shadow-lg hover:scale-110 transition-transform hover:bg-mustard hover:text-ink"
         aria-label="Get Directions"
         title="Get Directions"
       >

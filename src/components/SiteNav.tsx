@@ -17,53 +17,51 @@ type SiteNavProps = {
 export function SiteNav({ name, logoUrl }: SiteNavProps) {
   const [open, setOpen] = useState(false);
 
-  const handleNavClick = (e: React.MouseEvent, path: string) => {
-    e.preventDefault();
+  const handleNavClick = () => {
     setOpen(false);
-    window.dispatchEvent(new CustomEvent("nav-click", { detail: { path } }));
+    window.scrollTo(0, 0);
   };
 
   return (
     <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none transition-all">
-      <div className="mx-auto w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-7xl backdrop-blur-xl bg-[color-mix(in_oklab,var(--cream)_78%,transparent)] border border-charcoal/15 shadow-[0_10px_30px_rgba(31,30,29,0.08),0_1px_2px_rgba(255,255,255,0.7)_inset] rounded-full px-5 sm:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-6 pointer-events-auto">
+      <div className="mx-auto w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-7xl backdrop-blur-xl bg-[#120d0f]/80 border border-orange-500/25 shadow-[0_10px_30px_rgba(0,0,0,0.55)] rounded-full px-5 sm:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-6 pointer-events-auto">
         {/* Brand Logo & Name */}
         <Link
           to="/"
-          onClick={(e) => handleNavClick(e, "/")}
+          onClick={handleNavClick}
           className="flex items-center gap-3 group shrink-0"
         >
           {logoUrl ? (
             <img
-              src={logoUrl}
+              src="/logo-gold.png"
               alt={name}
               className="h-10 sm:h-12 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform duration-200"
             />
           ) : (
-            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-charcoal">
+            <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-cream">
               {name}
             </span>
           )}
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-charcoal/90">
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-cream/90">
           {navLinks.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              onClick={(e) => handleNavClick(e, l.to)}
-              className="relative py-1 hover:text-coral transition-colors [&.active]:text-coral font-medium"
+              onClick={handleNavClick}
+              className="relative py-1 hover:text-mustard transition-colors [&.active]:text-mustard font-medium [&.active]:after:scale-x-100 after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:bg-mustard after:rounded-full after:origin-left after:scale-x-0 after:transition-transform after:duration-300 hover:after:scale-x-100"
               activeProps={{ className: "active" }}
               activeOptions={{ exact: l.to === "/" }}
             >
               {l.label}
-              <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-coral rounded-full origin-left scale-x-0 transition-transform duration-300 group-[.active]:scale-x-100 hover:scale-x-100" />
             </Link>
           ))}
           <Link
             to="/contact"
-            onClick={(e) => handleNavClick(e, "/contact")}
-            className="rounded-full bg-charcoal text-cream px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium hover:bg-coral transition-all duration-200 shadow-sm hover:shadow hover:-translate-y-0.5"
+            onClick={handleNavClick}
+            className="rounded-full bg-mustard text-ink font-semibold px-4 sm:px-5 py-2 text-xs sm:text-sm hover:bg-coral hover:text-cream transition-all duration-200 shadow-[0_0_18px_rgba(255,107,0,0.35)] hover:-translate-y-0.5"
           >
             Book a table
           </Link>
@@ -71,24 +69,24 @@ export function SiteNav({ name, logoUrl }: SiteNavProps) {
 
         {/* Mobile Hamburger Button */}
         <button
-          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full bg-charcoal/5 border border-charcoal/15 text-charcoal hover:bg-charcoal/10 transition-colors"
+          className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full bg-cream/10 border border-cream/20 text-cream hover:bg-cream/20 transition-colors"
           aria-label="Toggle menu"
           onClick={() => setOpen((s) => !s)}
         >
-          <span className="block w-5 h-0.5 bg-charcoal relative before:content-[''] before:absolute before:-top-1.5 before:left-0 before:right-0 before:h-0.5 before:bg-charcoal after:content-[''] after:absolute after:top-1.5 after:left-0 after:right-0 after:h-0.5 after:bg-charcoal transition-all" />
+          <span className="block w-5 h-0.5 bg-cream relative before:content-[''] before:absolute before:-top-1.5 before:left-0 before:right-0 before:h-0.5 before:bg-cream after:content-[''] after:absolute after:top-1.5 after:left-0 after:right-0 after:h-0.5 after:bg-cream transition-all" />
         </button>
       </div>
 
       {/* Floating Mobile Dropdown */}
       {open && (
-        <div className="md:hidden mt-2 mx-auto w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-[96rem] rounded-3xl border border-charcoal/15 bg-[color-mix(in_oklab,var(--cream)_92%,transparent)] backdrop-blur-2xl shadow-2xl p-4 pointer-events-auto animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden mt-2 mx-auto w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-[96rem] rounded-3xl border border-orange-500/25 bg-[#120d0f]/95 backdrop-blur-2xl shadow-2xl p-4 pointer-events-auto animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex flex-col gap-1.5">
             {navLinks.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
-                onClick={(e) => handleNavClick(e, l.to)}
-                className="px-4 py-3 rounded-full text-base font-medium text-charcoal hover:bg-charcoal/10 [&.active]:bg-charcoal/10 [&.active]:text-coral transition-colors"
+                onClick={handleNavClick}
+                className="px-4 py-3 rounded-full text-base font-medium text-cream hover:bg-cream/10 [&.active]:bg-cream/10 [&.active]:text-mustard transition-colors"
                 activeProps={{ className: "active" }}
                 activeOptions={{ exact: l.to === "/" }}
               >
@@ -97,8 +95,8 @@ export function SiteNav({ name, logoUrl }: SiteNavProps) {
             ))}
             <Link
               to="/contact"
-              onClick={(e) => handleNavClick(e, "/contact")}
-              className="mt-2 rounded-full bg-charcoal text-cream text-center py-3 text-base font-medium hover:bg-coral transition-colors shadow"
+              onClick={handleNavClick}
+              className="mt-2 rounded-full bg-mustard text-ink font-semibold text-center py-3 text-base hover:bg-coral hover:text-cream transition-colors shadow"
             >
               Book a table
             </Link>

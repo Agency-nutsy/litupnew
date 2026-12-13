@@ -8,7 +8,7 @@ import {
   Scripts,
   useRouterState,
 } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import appCss from "../styles.css?url";
@@ -160,7 +160,7 @@ function GlobalLoadingScreen({
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 2800);
+    }, 1500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -170,127 +170,49 @@ function GlobalLoadingScreen({
         <motion.div
           key="loader"
           initial={{ y: 0 }}
-          exit={{ y: "-100%", transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } }}
-          className="fixed inset-0 z-[100] bg-cream flex flex-col items-center justify-center overflow-hidden grain"
+          exit={{ y: "-100%", transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] } }}
+          className="fixed inset-0 z-[100] bg-[#0d0a0b] flex flex-col items-center justify-center overflow-hidden"
         >
+          <img
+            src="/photos/neon-bg.jpg"
+            alt=""
+            aria-hidden
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
+          />
+          <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d0a0b]/50 via-[#0d0a0b]/35 to-[#0d0a0b]/70" />
+
           <div className="relative z-10 flex flex-col items-center text-center px-4">
             <motion.div
-              animate={{ y: [0, -20, 0] }}
+              animate={{ y: [0, -14, 0] }}
               transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-              className="mb-6 drop-shadow-xl"
+              className="mb-6 drop-shadow-[0_0_28px_rgba(255,107,0,0.45)]"
             >
-              <img src={logoUrl} alt={name} className="h-40 sm:h-56 w-auto object-contain" />
+              <img src="/logo-gold.png" alt={name} className="h-36 sm:h-48 w-auto object-contain" />
             </motion.div>
-
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.8, duration: 0.5 }}
-              className="mt-6 font-script text-3xl text-coral flex items-center gap-2"
+              transition={{ delay: 0.3, duration: 0.45 }}
+              className="mt-4 font-script text-3xl text-mustard flex items-center gap-3"
             >
-              <span className="w-8 h-[3px] bg-coral/50 rounded-full animate-pulse"></span>
-              {loadingSubtext || "warming up the grill..."}
-              <span className="w-8 h-[3px] bg-coral/50 rounded-full animate-pulse"></span>
+              <span className="w-8 h-[2px] bg-mustard/60 rounded-full animate-pulse" />
+              {loadingSubtext || "turning on the neon lights..."}
+              <span className="w-8 h-[2px] bg-mustard/60 rounded-full animate-pulse" />
             </motion.div>
 
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: "240px" }}
-              transition={{ duration: 2.2, ease: "easeInOut" }}
-              className="mt-10 h-3 rounded-full stripe-pillar shadow-inner"
-            />
+            <div className="mt-8 w-[240px] h-2 rounded-full bg-cream/10 overflow-hidden border border-orange-500/25">
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: "100%" }}
+                transition={{ duration: 1.4, ease: "easeInOut" }}
+                className="h-full rounded-full bg-gradient-to-r from-[#ff6b00] via-[#ffb347] to-[#39e664] shadow-[0_0_16px_rgba(255,107,0,0.65)]"
+              />
+            </div>
           </div>
-
-          {/* Paper grain overlay handled by .grain class */}
         </motion.div>
       )}
     </AnimatePresence>
-  );
-}
-
-function CircleTransition() {
-  const [phase, setPhase] = useState<'idle' | 'closing' | 'opening'>('idle');
-  const phaseRef = useRef<'idle' | 'closing' | 'opening'>('idle');
-  const router = useRouter();
-
-  useEffect(() => {
-    let closeTimer: ReturnType<typeof setTimeout> | undefined;
-    let openTimer: ReturnType<typeof setTimeout> | undefined;
-    let cancelled = false;
-
-    const setTransitionPhase = (next: 'idle' | 'closing' | 'opening') => {
-      phaseRef.current = next;
-      setPhase(next);
-    };
-
-    const handleNav = (e: CustomEvent) => {
-      const { path } = e.detail;
-      if (phaseRef.current !== 'idle') return;
-
-      setTransitionPhase('closing');
-
-      closeTimer = setTimeout(async () => {
-        try {
-          if (router.state.location.pathname !== path) {
-            await router.navigate({ to: path });
-          }
-        } catch {
-          // Ensure overlay still opens even if navigation fails or is cancelled
-        }
-        if (cancelled) return;
-
-        window.scrollTo(0, 0);
-        requestAnimationFrame(() => {
-          if (cancelled) return;
-          setTransitionPhase('opening');
-          openTimer = setTimeout(() => {
-            if (!cancelled) setTransitionPhase('idle');
-          }, 700);
-        });
-      }, 600);
-    };
-
-    window.addEventListener('nav-click', handleNav as EventListener);
-    return () => {
-      cancelled = true;
-      if (closeTimer) clearTimeout(closeTimer);
-      if (openTimer) clearTimeout(openTimer);
-      window.removeEventListener('nav-click', handleNav as EventListener);
-    };
-  }, [router]);
-
-  if (phase === 'idle') return null;
-
-  return (
-    <div className="fixed inset-0 z-[100] pointer-events-none">
-      <svg width="100%" height="100%" className="absolute inset-0 block">
-        <defs>
-          <mask id="holeMask">
-            <rect width="100%" height="100%" fill="white" />
-            {phase === 'opening' && (
-              <motion.circle
-                cx="50%" cy="50%" fill="black"
-                initial={{ r: 0 }}
-                animate={{ r: "150vmax" }}
-                transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-              />
-            )}
-          </mask>
-        </defs>
-
-        {phase === 'closing' ? (
-          <motion.circle
-            cx="50%" cy="50%" fill="#FF6B6B"
-            initial={{ r: 0 }}
-            animate={{ r: "150vmax" }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          />
-        ) : (
-          <rect width="100%" height="100%" fill="#FF6B6B" mask="url(#holeMask)" />
-        )}
-      </svg>
-    </div>
   );
 }
 
@@ -316,10 +238,18 @@ function RootComponent() {
         logoUrl={data.logoUrl}
         loadingSubtext={data.loadingSubtext}
       />
-      <CircleTransition />
-      <div className="flex min-h-screen flex-col bg-cream text-charcoal">
+      <div className="relative flex min-h-screen flex-col bg-background text-foreground overflow-x-clip">
+        {/* Permanent fixed neon lounge backdrop across the whole website */}
+        <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
+          <img
+            src="/photos/neon-bg.jpg"
+            alt=""
+            className="h-full w-full object-cover object-center opacity-85"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0d0a0b]/30 via-[#0d0a0b]/40 to-[#0d0a0b]/55" />
+        </div>
         <SiteNav name={data.name} logoUrl={data.logoUrl} />
-        <main className="flex-1 pt-20 sm:pt-24">
+        <main className="relative flex-1 pt-20 sm:pt-24">
           <Outlet />
         </main>
         <SiteFooter
