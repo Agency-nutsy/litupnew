@@ -1,16 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { getRestaurantDataFn } from "@/lib/cms-actions";
+import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import type { RestaurantData } from "@/lib/restaurant-data";
 
+const rootRoute = getRouteApi("__root__");
+
 export const Route = createFileRoute("/about")({
-  loader: async (): Promise<RestaurantData> => {
-    return await getRestaurantDataFn();
-  },
   component: AboutPage,
 });
 
 function AboutPage() {
-  const data = Route.useLoaderData() as RestaurantData;
+  const data = rootRoute.useLoaderData() as RestaurantData;
   const { milestones, stats, pressQuote, pressAttribution, seoMeta } = data;
 
   // Hero image automatically copied from Homepage Story Teaser photo

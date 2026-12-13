@@ -4,6 +4,7 @@ import { useState } from "react";
 const navLinks = [
   { to: "/", label: "Home" },
   { to: "/menu", label: "Menu" },
+  { to: "/parties", label: "Parties" },
   { to: "/about", label: "About" },
   { to: "/gallery", label: "Gallery" },
   { to: "/contact", label: "Contact" },
@@ -19,11 +20,10 @@ export function SiteNav({ name, logoUrl }: SiteNavProps) {
 
   const handleNavClick = () => {
     setOpen(false);
-    window.scrollTo(0, 0);
   };
 
   return (
-    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none transition-all">
+    <header className="fixed top-3 sm:top-4 inset-x-0 z-50 px-3 sm:px-6 pointer-events-none">
       <div className="mx-auto w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-7xl backdrop-blur-xl bg-[#120d0f]/80 border border-orange-500/25 shadow-[0_10px_30px_rgba(0,0,0,0.55)] rounded-full px-5 sm:px-8 py-2 sm:py-2.5 flex items-center justify-between gap-6 pointer-events-auto">
         {/* Brand Logo & Name */}
         <Link

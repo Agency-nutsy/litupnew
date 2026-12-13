@@ -1,18 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Link } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { getRestaurantDataFn } from "@/lib/cms-actions";
 import { type RestaurantData, getGoogleMapsEmbedUrl } from "@/lib/restaurant-data";
 
+const rootRoute = getRouteApi("__root__");
+
 export const Route = createFileRoute("/")({
-  loader: async (): Promise<RestaurantData> => {
-    return await getRestaurantDataFn();
-  },
   component: Home,
 });
 
 function Home() {
-  const data = Route.useLoaderData() as RestaurantData;
+  const data = rootRoute.useLoaderData() as RestaurantData;
   const {
     heroLocationBadge,
     heroHeadline,

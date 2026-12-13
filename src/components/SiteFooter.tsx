@@ -93,10 +93,10 @@ export function SiteFooter({
         <div>
           <h4 className="text-mustard text-sm uppercase tracking-widest mb-3">Wander</h4>
           <ul className="space-y-2 text-sm">
-            {["/", "/menu", "/about", "/gallery", "/contact"].map((p, i) => (
+            {["/", "/menu", "/parties", "/about", "/gallery", "/contact"].map((p, i) => (
               <li key={p}>
                 <Link to={p} className="hover:text-coral transition-colors">
-                  {["Home", "Menu", "About", "Gallery", "Contact"][i]}
+                  {["Home", "Menu", "Parties & Events", "About", "Gallery", "Contact"][i]}
                 </Link>
               </li>
             ))}

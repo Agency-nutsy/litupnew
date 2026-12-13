@@ -1,17 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { getRestaurantDataFn } from "@/lib/cms-actions";
 import type { RestaurantData } from "@/lib/restaurant-data";
 
+const rootRoute = getRouteApi("__root__");
+
 export const Route = createFileRoute("/menu")({
-  loader: async (): Promise<RestaurantData> => {
-    return await getRestaurantDataFn();
-  },
   component: MenuPage,
 });
 
 function MenuPage() {
-  const data = Route.useLoaderData() as RestaurantData;
+  const data = rootRoute.useLoaderData() as RestaurantData;
   const { menu } = data;
 
   const [active, setActive] = useState<string>(menu[0]?.id ?? "");
@@ -146,9 +144,9 @@ function MenuPage() {
           <h3 className="text-3xl mt-1">Want the balloon wall treatment?</h3>
           <p className="text-cream/80 mt-3 text-sm leading-relaxed">We do budget birthday setups, group bookings, and post-exam blowouts. Tell us what you're celebrating.</p>
         </div>
-        <a href="/contact" className="rounded-full bg-mustard text-ink font-semibold px-6 py-3 text-center hover:bg-coral hover:text-cream transition-colors w-fit md:justify-self-end shadow-[0_0_18px_rgba(255,107,0,0.3)]">
+        <Link to="/contact" className="rounded-full bg-mustard text-ink font-semibold px-6 py-3 text-center hover:bg-coral hover:text-cream transition-colors w-fit md:justify-self-end shadow-[0_0_18px_rgba(255,107,0,0.3)]">
           Plan it with us →
-        </a>
+        </Link>
       </div>
     </div>
   );

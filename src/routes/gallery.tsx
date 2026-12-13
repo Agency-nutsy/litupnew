@@ -1,7 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { getRestaurantDataFn } from "@/lib/cms-actions";
 import type { RestaurantData, GalleryPhoto } from "@/lib/restaurant-data";
+
+const rootRoute = getRouteApi("__root__");
 
 type Cat = "all" | "food_drinks" | "ambience" | "party";
 const CAT_LABELS: Record<GalleryPhoto["cat"], string> = {
@@ -13,14 +14,11 @@ const CAT_LABELS: Record<GalleryPhoto["cat"], string> = {
 };
 
 export const Route = createFileRoute("/gallery")({
-  loader: async (): Promise<RestaurantData> => {
-    return await getRestaurantDataFn();
-  },
   component: GalleryPage,
 });
 
 function GalleryPage() {
-  const data = Route.useLoaderData() as RestaurantData;
+  const data = rootRoute.useLoaderData() as RestaurantData;
   const items: GalleryPhoto[] = data.galleryPhotos || [];
 
   const [cat, setCat] = useState<Cat>("all");

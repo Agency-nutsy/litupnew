@@ -1,17 +1,15 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, getRouteApi } from "@tanstack/react-router";
 import { useState } from "react";
-import { getRestaurantDataFn } from "@/lib/cms-actions";
 import { type RestaurantData, getGoogleMapsEmbedUrl } from "@/lib/restaurant-data";
 
+const rootRoute = getRouteApi("__root__");
+
 export const Route = createFileRoute("/contact")({
-  loader: async (): Promise<RestaurantData> => {
-    return await getRestaurantDataFn();
-  },
   component: ContactPage,
 });
 
 function ContactPage() {
-  const data = Route.useLoaderData() as RestaurantData;
+  const data = rootRoute.useLoaderData() as RestaurantData;
   const { address, hours, phone, whatsappNumber, socialLinks, mapsEmbedQuery, name } = data;
   const [sent, setSent] = useState(false);
 

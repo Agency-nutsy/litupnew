@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DashboardX7k2RouteImport } from './routes/dashboard-x7k2'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MenuRouteImport } from './routes/menu'
+import { Route as PartiesRouteImport } from './routes/parties'
 import { Route as DashboardX7k2QuickRouteImport } from './routes/dashboard-x7k2_.quick'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const MenuRoute = MenuRouteImport.update({
   path: '/menu',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PartiesRoute = PartiesRouteImport.update({
+  id: '/parties',
+  path: '/parties',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DashboardX7k2QuickRoute = DashboardX7k2QuickRouteImport.update({
   id: '/dashboard-x7k2_/quick',
   path: '/dashboard-x7k2/quick',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/dashboard-x7k2': typeof DashboardX7k2Route
   '/gallery': typeof GalleryRoute
   '/menu': typeof MenuRoute
+  '/parties': typeof PartiesRoute
   '/dashboard-x7k2/quick': typeof DashboardX7k2QuickRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/dashboard-x7k2': typeof DashboardX7k2Route
   '/gallery': typeof GalleryRoute
   '/menu': typeof MenuRoute
+  '/parties': typeof PartiesRoute
   '/dashboard-x7k2/quick': typeof DashboardX7k2QuickRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/dashboard-x7k2': typeof DashboardX7k2Route
   '/gallery': typeof GalleryRoute
   '/menu': typeof MenuRoute
+  '/parties': typeof PartiesRoute
   '/dashboard-x7k2_/quick': typeof DashboardX7k2QuickRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/dashboard-x7k2'
     | '/gallery'
     | '/menu'
+    | '/parties'
     | '/dashboard-x7k2/quick'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/dashboard-x7k2'
     | '/gallery'
     | '/menu'
+    | '/parties'
     | '/dashboard-x7k2/quick'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/dashboard-x7k2'
     | '/gallery'
     | '/menu'
+    | '/parties'
     | '/dashboard-x7k2_/quick'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   DashboardX7k2Route: typeof DashboardX7k2Route
   GalleryRoute: typeof GalleryRoute
   MenuRoute: typeof MenuRoute
+  PartiesRoute: typeof PartiesRoute
   DashboardX7k2QuickRoute: typeof DashboardX7k2QuickRoute
 }
 
@@ -165,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MenuRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/parties': {
+      id: '/parties'
+      path: '/parties'
+      fullPath: '/parties'
+      preLoaderRoute: typeof PartiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dashboard-x7k2_/quick': {
       id: '/dashboard-x7k2_/quick'
       path: '/dashboard-x7k2/quick'
@@ -182,6 +202,7 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardX7k2Route: DashboardX7k2Route,
   GalleryRoute: GalleryRoute,
   MenuRoute: MenuRoute,
+  PartiesRoute: PartiesRoute,
   DashboardX7k2QuickRoute: DashboardX7k2QuickRoute,
 }
 export const routeTree = rootRouteImport
