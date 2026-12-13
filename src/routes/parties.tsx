@@ -17,7 +17,7 @@ const EVENT_TYPES = [
     description:
       "Balloon walls, themed table setups, kid-friendly snacks & shakes, and a warm, lively space where families and kids celebrate stress-free.",
     highlights: ["Custom balloon & backdrop decor", "Kid-friendly platters & mocktails", "Dedicated seating & cake table"],
-    photo: "/photos/party1.webp",
+    photo: "/photos/party4.webp",
   },
   {
     id: "adult-birthday",
