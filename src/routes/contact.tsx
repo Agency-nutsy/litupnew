@@ -35,6 +35,7 @@ function ContactPage() {
             <iframe
               title={`${name} on Google Maps`}
               src={getGoogleMapsEmbedUrl(mapsEmbedQuery)}
+              loading="lazy"
               className="w-full h-[420px]"
               style={{ filter: "invert(90%) hue-rotate(180deg) contrast(0.95)" }}
               referrerPolicy="no-referrer-when-downgrade"

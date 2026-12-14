@@ -78,6 +78,8 @@ function Home() {
           <img
             src="/photos/cafe-lounge-1.jpg"
             alt=""
+            fetchPriority="high"
+            decoding="sync"
             className="h-full w-full object-cover object-center opacity-90"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#0d0a0b]/85 via-[#0d0a0b]/45 to-transparent" />
@@ -176,7 +178,7 @@ function Home() {
         <div className="md:col-span-5 relative">
           <div className="absolute -top-3 -left-3 w-14 h-14 sm:-top-6 sm:-left-6 sm:w-24 sm:h-24 stripe-pillar rounded-md -z-10" />
           {storyTeaserPhoto ? (
-            <img src={storyTeaserPhoto} alt={storyTeaserPhotoAlt} className="rounded-2xl border-2 border-orange-500/75 shadow-[0_0_32px_rgba(255,107,0,0.22)] w-full" />
+            <img src={storyTeaserPhoto} alt={storyTeaserPhotoAlt} loading="lazy" decoding="async" className="rounded-2xl border-2 border-orange-500/75 shadow-[0_0_32px_rgba(255,107,0,0.22)] w-full" />
           ) : (
             <div className="rounded-2xl shadow-2xl w-full aspect-[4/3] bg-[#161113] border-2 border-dashed border-orange-500/30 flex items-center justify-center text-cream/40 text-xs font-medium uppercase tracking-wider">
               Empty photo slot
@@ -224,6 +226,8 @@ function Home() {
                   <img
                     src={s.img || "/photos/7.jpg"}
                     alt={s.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 </div>
@@ -304,6 +308,8 @@ function Home() {
                 <img
                   src={src}
                   alt={`Cafe vibe ${i + 1}`}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-[-2deg] filter contrast-125 saturate-[1.1]"
                 />
               </div>
@@ -341,6 +347,7 @@ function Home() {
             <iframe
               title={`${data.name} location`}
               src={getGoogleMapsEmbedUrl(mapsEmbedQuery)}
+              loading="lazy"
               className="w-full h-full min-h-[260px] sm:min-h-[380px]"
               style={{ filter: "invert(90%) hue-rotate(180deg) contrast(0.95)" }}
               referrerPolicy="no-referrer-when-downgrade"

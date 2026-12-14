@@ -85,14 +85,14 @@ export function SiteFooter({
         </div>
         <div className="grid grid-cols-2 gap-6 md:contents">
           <div>
-            <h4 className="text-mustard text-sm uppercase tracking-widest mb-3">Visit</h4>
+            <p className="text-mustard text-sm uppercase tracking-widest mb-3 font-display">Visit</p>
             <p className="text-sm text-cream/80 leading-relaxed whitespace-pre-line">
               {addressShort || address}
             </p>
             <p className="text-sm text-cream/80 mt-3">{hoursShort || hours}</p>
           </div>
           <div>
-            <h4 className="text-mustard text-sm uppercase tracking-widest mb-3">Wander</h4>
+            <p className="text-mustard text-sm uppercase tracking-widest mb-3 font-display">Wander</p>
             <ul className="space-y-2 text-sm">
               {["/", "/menu", "/parties", "/about", "/gallery", "/contact"].map((p, i) => (
                 <li key={p}>
