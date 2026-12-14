@@ -60,6 +60,24 @@ export const getRestaurantDataFn = createServerFn({ method: "GET" }).handler(
   }
 );
 
+/** Resolve the request origin on the server so OG/Twitter image URLs are absolute. */
+export const getSiteOriginFn = createServerFn({ method: "GET" }).handler(
+  async (): Promise<string> => {
+    try {
+      const { getRequestHeader } = await import("@tanstack/react-start/server");
+      const host = getRequestHeader("x-forwarded-host") || getRequestHeader("host");
+      if (host) {
+        const proto = getRequestHeader("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
+        return `${proto}://${host}`;
+      }
+    } catch {
+      // Fallback to Vercel env vars below
+    }
+    const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+    return vercelUrl ? `https://${vercelUrl}` : "";
+  }
+);
+
 /** Persist a partial or full update (requires valid cms_session cookie). */
 export const saveRestaurantDataFn = createServerFn({ method: "POST" })
   .validator((raw: unknown) => raw as Partial<RestaurantData>)

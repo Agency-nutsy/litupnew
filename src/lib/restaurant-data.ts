@@ -682,11 +682,11 @@ export const defaultRestaurantData: RestaurantData = {
 
   // SEO
   seoMeta: {
-    home: { title: "The Litup Cafe - Hudson Lane", description: "BYOB (Bring Your Own Booze) cafe in Hudson Lane — great food, neon vibes, sizzlers, and party nights." },
-    menu: { title: "Menu | The Litup Cafe", description: "Explore our menu" },
-    about: { title: "About Us | The Litup Cafe", description: "Our story" },
-    contact: { title: "Contact | The Litup Cafe", description: "Get in touch" },
-    gallery: { title: "Gallery | The Litup Cafe", description: "See our vibe" },
+    home: { title: "The Litup Cafe - Hudson Lane", description: "BYOB (Bring Your Own Booze) cafe in Hudson Lane — great food, neon vibes, sizzlers, and party nights.", ogImage: "/photos/cafe-lounge-1.jpg" },
+    menu: { title: "Menu | The Litup Cafe", description: "Explore our menu", ogImage: "/photos/cafe-lounge-1.jpg" },
+    about: { title: "About Us | The Litup Cafe", description: "Our story", ogImage: "/photos/cafe-lounge-1.jpg" },
+    contact: { title: "Contact | The Litup Cafe", description: "Get in touch", ogImage: "/photos/cafe-lounge-1.jpg" },
+    gallery: { title: "Gallery | The Litup Cafe", description: "See our vibe", ogImage: "/photos/cafe-lounge-1.jpg" },
   },
 
   isLocked: false,

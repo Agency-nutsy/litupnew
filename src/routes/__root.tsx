@@ -16,7 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "../components/SiteNav";
 import { SiteFooter } from "../components/SiteFooter";
 import { FloatingWidgets } from "../components/FloatingWidgets";
-import { getRestaurantDataFn } from "../lib/cms-actions";
+import { getRestaurantDataFn, getSiteOriginFn } from "../lib/cms-actions";
 import type { RestaurantData } from "../lib/restaurant-data";
 import { defaultRestaurantData } from "../lib/restaurant-data";
 
@@ -87,17 +87,27 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  loader: async (): Promise<RestaurantData> => {
+  loader: async (): Promise<RestaurantData & { __origin?: string }> => {
     try {
-      return await getRestaurantDataFn();
+      const [data, origin] = await Promise.all([
+        getRestaurantDataFn(),
+        getSiteOriginFn().catch(() => ""),
+      ]);
+      return { ...data, __origin: origin };
     } catch {
       // Fallback to seed data if server fn fails (e.g. during SSR cold start)
       return { ...defaultRestaurantData };
     }
   },
   head: ({ match }) => {
-    const data = match.loaderData as RestaurantData | undefined;
+    const data = match.loaderData as (RestaurantData & { __origin?: string }) | undefined;
     const meta = data?.seoMeta?.home ?? defaultRestaurantData.seoMeta.home;
+    const origin = data?.__origin || (typeof window !== "undefined" ? window.location.origin : "");
+    const rawOgImage = meta.ogImage || "/photos/cafe-lounge-1.jpg";
+    const ogImage = rawOgImage.startsWith("http")
+      ? rawOgImage
+      : `${origin}${rawOgImage.startsWith("/") ? "" : "/"}${rawOgImage}`;
+
     return {
       meta: [
         { charSet: "utf-8" },
@@ -108,8 +118,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:title", content: meta.title },
         { property: "og:description", content: meta.description },
         { property: "og:type", content: "website" },
-        { property: "og:image", content: meta.ogImage || data?.logoUrl || defaultRestaurantData.logoUrl },
+        ...(origin ? [{ property: "og:url", content: origin }] : []),
+        { property: "og:image", content: ogImage },
+        { property: "og:image:alt", content: meta.title },
         { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: meta.title },
+        { name: "twitter:description", content: meta.description },
+        { name: "twitter:image", content: ogImage },
       ],
       links: [
         { rel: "icon", type: "image/png", href: data?.logoUrl || "/logo.png" },
