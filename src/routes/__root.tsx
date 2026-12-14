@@ -239,14 +239,34 @@ function RootComponent() {
         loadingSubtext={data.loadingSubtext}
       />
       <div className="relative flex min-h-screen flex-col bg-background text-foreground overflow-x-clip">
-        {/* Permanent fixed neon lounge backdrop across the whole website */}
-        <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
+        {/* Permanent fixed neon lounge backdrop across the whole website (works on mobile & desktop) */}
+        <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
           <img
             src="/photos/neon-bg.jpg"
             alt=""
-            className="h-full w-full object-cover object-center opacity-85"
+            className="h-full w-full object-cover object-center opacity-75 sm:opacity-85"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0d0a0b]/30 via-[#0d0a0b]/40 to-[#0d0a0b]/55" />
+          {/* Dual-side neon green & warm orange ambient glows — visible on both narrow mobile & wide desktop */}
+          <div
+            className="absolute -left-16 top-[12%] h-[42vh] w-[48vw] sm:w-[32vw] rounded-full blur-[70px] sm:blur-[100px] opacity-60 sm:opacity-45"
+            style={{ background: "radial-gradient(circle, rgba(57,230,100,0.42) 0%, rgba(57,230,100,0) 70%)" }}
+          />
+          <div
+            className="absolute -right-16 top-[18%] h-[42vh] w-[48vw] sm:w-[32vw] rounded-full blur-[70px] sm:blur-[100px] opacity-60 sm:opacity-45"
+            style={{ background: "radial-gradient(circle, rgba(57,230,100,0.38) 0%, rgba(57,230,100,0) 70%)" }}
+          />
+          <div
+            className="absolute -left-12 bottom-[8%] h-[38vh] w-[52vw] sm:w-[35vw] rounded-full blur-[75px] sm:blur-[110px] opacity-55 sm:opacity-45"
+            style={{ background: "radial-gradient(circle, rgba(255,107,0,0.38) 0%, rgba(255,107,0,0) 70%)" }}
+          />
+          <div
+            className="absolute -right-12 bottom-[10%] h-[38vh] w-[52vw] sm:w-[35vw] rounded-full blur-[75px] sm:blur-[110px] opacity-55 sm:opacity-45"
+            style={{ background: "radial-gradient(circle, rgba(225,29,72,0.34) 0%, rgba(225,29,72,0) 70%)" }}
+          />
+          {/* Subtle vertical neon LED edge accents on mobile & tablet */}
+          <div className="absolute left-0 top-[15%] bottom-[15%] w-[2px] bg-gradient-to-b from-transparent via-[#39e664]/45 to-transparent shadow-[0_0_14px_rgba(57,230,100,0.55)] md:hidden" />
+          <div className="absolute right-0 top-[15%] bottom-[15%] w-[2px] bg-gradient-to-b from-transparent via-[#39e664]/45 to-transparent shadow-[0_0_14px_rgba(57,230,100,0.55)] md:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0d0a0b]/35 via-[#0d0a0b]/35 to-[#0d0a0b]/55" />
         </div>
         <SiteNav name={data.name} logoUrl={data.logoUrl} />
         <main className="relative flex-1 pt-20 sm:pt-24">

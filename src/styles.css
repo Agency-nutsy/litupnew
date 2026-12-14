@@ -129,12 +129,6 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
-    background-image:
-      radial-gradient(ellipse 45% 40% at 6% 25%, rgba(57, 230, 100, 0.09), transparent 70%),
-      radial-gradient(ellipse 45% 40% at 94% 30%, rgba(57, 230, 100, 0.08), transparent 70%),
-      radial-gradient(ellipse 55% 45% at 20% 80%, rgba(255, 107, 0, 0.12), transparent 70%),
-      radial-gradient(ellipse 50% 45% at 85% 85%, rgba(225, 29, 72, 0.12), transparent 70%);
-    background-attachment: fixed;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
   .font-script { font-family: var(--font-script); }

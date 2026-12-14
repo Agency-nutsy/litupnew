@@ -37,9 +37,9 @@ export function SiteFooter({
   const nameFirst = nameParts.length > 0 ? nameParts.join(" ") : trimmedName;
 
   return (
-    <footer className="relative z-10 mt-24 bg-[#120d0f] text-cream border-t border-orange-500/20">
+    <footer className="relative z-10 mt-14 sm:mt-24 bg-[#120d0f]/90 backdrop-blur-md text-cream border-t border-orange-500/20">
       <div className="h-3 stripe-pillar" />
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-14 grid gap-12 md:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8 py-10 sm:py-14 grid gap-8 sm:gap-12 md:grid-cols-4">
         <div className="md:col-span-2">
           {logoUrl && (
             <img
@@ -83,24 +83,26 @@ export function SiteFooter({
             </a>
           </div>
         </div>
-        <div>
-          <h4 className="text-mustard text-sm uppercase tracking-widest mb-3">Visit</h4>
-          <p className="text-sm text-cream/80 leading-relaxed whitespace-pre-line">
-            {addressShort || address}
-          </p>
-          <p className="text-sm text-cream/80 mt-3">{hoursShort || hours}</p>
-        </div>
-        <div>
-          <h4 className="text-mustard text-sm uppercase tracking-widest mb-3">Wander</h4>
-          <ul className="space-y-2 text-sm">
-            {["/", "/menu", "/parties", "/about", "/gallery", "/contact"].map((p, i) => (
-              <li key={p}>
-                <Link to={p} className="hover:text-coral transition-colors">
-                  {["Home", "Menu", "Parties & Events", "About", "Gallery", "Contact"][i]}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="grid grid-cols-2 gap-6 md:contents">
+          <div>
+            <h4 className="text-mustard text-sm uppercase tracking-widest mb-3">Visit</h4>
+            <p className="text-sm text-cream/80 leading-relaxed whitespace-pre-line">
+              {addressShort || address}
+            </p>
+            <p className="text-sm text-cream/80 mt-3">{hoursShort || hours}</p>
+          </div>
+          <div>
+            <h4 className="text-mustard text-sm uppercase tracking-widest mb-3">Wander</h4>
+            <ul className="space-y-2 text-sm">
+              {["/", "/menu", "/parties", "/about", "/gallery", "/contact"].map((p, i) => (
+                <li key={p}>
+                  <Link to={p} className="hover:text-coral transition-colors">
+                    {["Home", "Menu", "Parties & Events", "About", "Gallery", "Contact"][i]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
       <div className="border-t border-cream/10 py-4 text-center text-xs text-cream/50">

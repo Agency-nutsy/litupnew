@@ -7,26 +7,26 @@ type FloatingWidgetsProps = {
 
 export function FloatingWidgets({ mapsLink, whatsappNumber }: FloatingWidgetsProps) {
   return (
-    <div className="fixed bottom-6 right-6 z-[90] flex flex-col gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[90] flex flex-col gap-2.5 sm:gap-3">
       <a
         href={mapsLink}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center justify-center w-14 h-14 bg-[#161113] border-2 border-orange-500/60 text-cream rounded-full shadow-lg hover:scale-110 transition-transform hover:bg-mustard hover:text-ink"
+        className="flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-[#161113]/95 backdrop-blur-sm border-2 border-orange-500/60 text-cream rounded-full shadow-lg hover:scale-110 transition-transform hover:bg-mustard hover:text-ink"
         aria-label="Get Directions"
         title="Get Directions"
       >
-        <MapPin size={28} />
+        <MapPin className="w-5 h-5 sm:w-7 sm:h-7" />
       </a>
       <a
         href={`https://wa.me/${whatsappNumber}`}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-lg hover:scale-110 transition-transform hover:bg-[#1ebe5d]"
+        className="flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-[#25D366] text-white rounded-full shadow-lg hover:scale-110 transition-transform hover:bg-[#1ebe5d]"
         aria-label="Chat on WhatsApp"
         title="Chat on WhatsApp"
       >
-        <MessageCircle size={28} />
+        <MessageCircle className="w-5 h-5 sm:w-7 sm:h-7" />
       </a>
     </div>
   );
