@@ -203,7 +203,7 @@ function GlobalLoadingScreen({
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 350);
+    }, 1250);
     return () => clearTimeout(timer);
   }, []);
 
@@ -213,7 +213,7 @@ function GlobalLoadingScreen({
         <motion.div
           key="loader"
           initial={{ y: 0 }}
-          exit={{ y: "-100%", transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1] } }}
+          exit={{ y: "-100%", transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
           className="fixed inset-0 z-[100] bg-[#0d0a0b] flex flex-col items-center justify-center overflow-hidden"
         >
           <img
@@ -248,7 +248,7 @@ function GlobalLoadingScreen({
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: "100%" }}
-                transition={{ duration: 0.35, ease: "easeInOut" }}
+                transition={{ duration: 1.15, ease: "easeInOut" }}
                 className="h-full rounded-full bg-gradient-to-r from-[#ff6b00] via-[#ffb347] to-[#39e664] shadow-[0_0_16px_rgba(255,107,0,0.65)]"
               />
             </div>
