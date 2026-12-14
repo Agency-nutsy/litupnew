@@ -244,29 +244,30 @@ function RootComponent() {
           <img
             src="/photos/neon-bg.jpg"
             alt=""
-            className="h-full w-full object-cover object-center opacity-75 sm:opacity-85"
+            className="h-full w-full object-cover object-center opacity-80 sm:opacity-85"
           />
-          {/* Dual-side neon green & warm orange ambient glows — visible on both narrow mobile & wide desktop */}
+          {/* Center neon underglow so the middle of the screen never feels flat black on mobile */}
           <div
-            className="absolute -left-16 top-[12%] h-[42vh] w-[48vw] sm:w-[32vw] rounded-full blur-[70px] sm:blur-[100px] opacity-60 sm:opacity-45"
-            style={{ background: "radial-gradient(circle, rgba(57,230,100,0.42) 0%, rgba(57,230,100,0) 70%)" }}
-          />
-          <div
-            className="absolute -right-16 top-[18%] h-[42vh] w-[48vw] sm:w-[32vw] rounded-full blur-[70px] sm:blur-[100px] opacity-60 sm:opacity-45"
-            style={{ background: "radial-gradient(circle, rgba(57,230,100,0.38) 0%, rgba(57,230,100,0) 70%)" }}
+            className="absolute left-1/2 top-[34%] -translate-x-1/2 -translate-y-1/2 h-[52vh] w-[92vw] sm:w-[60vw] rounded-full blur-[70px] sm:blur-[110px] opacity-75 sm:opacity-55"
+            style={{ background: "radial-gradient(circle, rgba(255,107,0,0.34) 0%, rgba(225,29,72,0.18) 45%, rgba(13,10,11,0) 75%)" }}
           />
           <div
-            className="absolute -left-12 bottom-[8%] h-[38vh] w-[52vw] sm:w-[35vw] rounded-full blur-[75px] sm:blur-[110px] opacity-55 sm:opacity-45"
-            style={{ background: "radial-gradient(circle, rgba(255,107,0,0.38) 0%, rgba(255,107,0,0) 70%)" }}
+            className="absolute left-1/2 bottom-[6%] -translate-x-1/2 h-[42vh] w-[95vw] sm:w-[65vw] rounded-full blur-[75px] sm:blur-[110px] opacity-70 sm:opacity-50"
+            style={{ background: "radial-gradient(circle, rgba(255,140,36,0.30) 0%, rgba(57,230,100,0.14) 50%, rgba(13,10,11,0) 78%)" }}
+          />
+          {/* Dual-side neon green & warm orange ambient glows anchored inside viewport edges */}
+          <div
+            className="absolute -left-6 top-[14%] h-[48vh] w-[52vw] sm:w-[32vw] rounded-full blur-[65px] sm:blur-[100px] opacity-75 sm:opacity-50"
+            style={{ background: "radial-gradient(circle, rgba(57,230,100,0.45) 0%, rgba(57,230,100,0) 72%)" }}
           />
           <div
-            className="absolute -right-12 bottom-[10%] h-[38vh] w-[52vw] sm:w-[35vw] rounded-full blur-[75px] sm:blur-[110px] opacity-55 sm:opacity-45"
-            style={{ background: "radial-gradient(circle, rgba(225,29,72,0.34) 0%, rgba(225,29,72,0) 70%)" }}
+            className="absolute -right-6 top-[20%] h-[48vh] w-[52vw] sm:w-[32vw] rounded-full blur-[65px] sm:blur-[100px] opacity-75 sm:opacity-50"
+            style={{ background: "radial-gradient(circle, rgba(57,230,100,0.42) 0%, rgba(57,230,100,0) 72%)" }}
           />
           {/* Subtle vertical neon LED edge accents on mobile & tablet */}
-          <div className="absolute left-0 top-[15%] bottom-[15%] w-[2px] bg-gradient-to-b from-transparent via-[#39e664]/45 to-transparent shadow-[0_0_14px_rgba(57,230,100,0.55)] md:hidden" />
-          <div className="absolute right-0 top-[15%] bottom-[15%] w-[2px] bg-gradient-to-b from-transparent via-[#39e664]/45 to-transparent shadow-[0_0_14px_rgba(57,230,100,0.55)] md:hidden" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0d0a0b]/35 via-[#0d0a0b]/35 to-[#0d0a0b]/55" />
+          <div className="absolute left-0 top-[10%] bottom-[10%] w-[3px] bg-gradient-to-b from-transparent via-[#39e664]/60 to-transparent shadow-[0_0_20px_rgba(57,230,100,0.75)] md:hidden" />
+          <div className="absolute right-0 top-[10%] bottom-[10%] w-[3px] bg-gradient-to-b from-transparent via-[#39e664]/60 to-transparent shadow-[0_0_20px_rgba(57,230,100,0.75)] md:hidden" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0d0a0b]/20 via-transparent to-[#0d0a0b]/40" />
         </div>
         <SiteNav name={data.name} logoUrl={data.logoUrl} />
         <main className="relative flex-1 pt-20 sm:pt-24">
