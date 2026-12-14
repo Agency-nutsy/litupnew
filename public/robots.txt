@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /dashboard-x7k2
+Disallow: /dashboard-x7k2/

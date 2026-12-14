@@ -14,6 +14,12 @@ const CAT_LABELS: Record<GalleryPhoto["cat"], string> = {
 };
 
 export const Route = createFileRoute("/gallery")({
+  head: () => ({
+    meta: [
+      { title: "Gallery | The Litup Cafe" },
+      { name: "description", content: "See the neon lounge, sizzlers, mocktails, and party nights inside The Litup Cafe, Hudson Lane." },
+    ],
+  }),
   component: GalleryPage,
 });
 

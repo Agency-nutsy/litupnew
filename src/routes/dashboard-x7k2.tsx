@@ -50,6 +50,9 @@ import { Separator } from "@/components/ui/separator";
 type LoaderData = { restaurantData: RestaurantData; isAuthed: boolean };
 
 export const Route = createFileRoute("/dashboard-x7k2")({
+  head: () => ({
+    meta: [{ name: "robots", content: "noindex, nofollow" }],
+  }),
   loader: async (): Promise<LoaderData> => {
     const restaurantData = await getRestaurantDataFn();
     if (restaurantData.isLocked) {

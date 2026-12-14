@@ -43,6 +43,9 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/dashboard-x7k2_/quick")({
+  head: () => ({
+    meta: [{ name: "robots", content: "noindex, nofollow" }],
+  }),
   loader: async () => {
     const restaurantData = await getRestaurantDataFn();
     if (restaurantData.isLocked) {

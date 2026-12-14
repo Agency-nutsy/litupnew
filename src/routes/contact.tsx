@@ -5,6 +5,12 @@ import { type RestaurantData, getGoogleMapsEmbedUrl } from "@/lib/restaurant-dat
 const rootRoute = getRouteApi("__root__");
 
 export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: "Contact & Table Booking | The Litup Cafe" },
+      { name: "description", content: "Visit The Litup Cafe in Hudson Lane, GTB Nagar or book a table via WhatsApp or phone." },
+    ],
+  }),
   component: ContactPage,
 });
 
@@ -88,8 +94,9 @@ function ContactPage() {
 
                   const text = `Hi ${name}! 👋\n\nI would like to request a table reservation.\n\n*Name:* ${guestName}\n*Phone:* ${guestPhone}\n*Date & Time:* ${dateStr}\n*Guests:* ${guests}\n*Occasion/Message:* ${message ? message : 'N/A'}\n\nPlease confirm if this is available. Thanks!`;
 
+                  const cleanWhatsapp = whatsappNumber.replace(/[^0-9]/g, "");
                   const encodedText = encodeURIComponent(text);
-                  window.open(`https://wa.me/${whatsappNumber}?text=${encodedText}`, '_blank');
+                  window.open(`https://wa.me/${cleanWhatsapp}?text=${encodedText}`, '_blank');
 
                   setSent(true);
                 }}

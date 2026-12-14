@@ -5,6 +5,12 @@ import type { RestaurantData } from "@/lib/restaurant-data";
 const rootRoute = getRouteApi("__root__");
 
 export const Route = createFileRoute("/menu")({
+  head: () => ({
+    meta: [
+      { title: "Menu | The Litup Cafe" },
+      { name: "description", content: "Explore our sizzlers, wood-fired pizzas, Chinese platters, momos, shakes, and mocktails in Hudson Lane." },
+    ],
+  }),
   component: MenuPage,
 });
 

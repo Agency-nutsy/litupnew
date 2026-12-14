@@ -108,6 +108,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ? rawOgImage
       : `${origin}${rawOgImage.startsWith("/") ? "" : "/"}${rawOgImage}`;
 
+    const structuredData = {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      name: data?.name ?? defaultRestaurantData.name,
+      description: meta.description,
+      ...(origin ? { url: origin } : {}),
+      image: ogImage,
+      telephone: data?.phone ?? defaultRestaurantData.phone,
+      priceRange: data?.priceRange ?? defaultRestaurantData.priceRange,
+      servesCuisine: ["Cafe", "North Indian", "Chinese", "Fast Food", "Mocktails"],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: data?.address ?? defaultRestaurantData.address,
+        addressLocality: "Hudson Lane, GTB Nagar",
+        addressRegion: "Delhi",
+        addressCountry: "IN",
+      },
+      openingHours: data?.hours ?? defaultRestaurantData.hours,
+      sameAs: [data?.socialLinks?.instagram, data?.socialLinks?.maps].filter(Boolean),
+    };
+
     return {
       meta: [
         { charSet: "utf-8" },
@@ -125,6 +146,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { name: "twitter:title", content: meta.title },
         { name: "twitter:description", content: meta.description },
         { name: "twitter:image", content: ogImage },
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(structuredData),
+        },
       ],
       links: [
         { rel: "icon", type: "image/png", href: data?.logoUrl || "/logo.png" },

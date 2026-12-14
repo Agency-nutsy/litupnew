@@ -4,6 +4,12 @@ import type { RestaurantData } from "@/lib/restaurant-data";
 const rootRoute = getRouteApi("__root__");
 
 export const Route = createFileRoute("/about")({
+  head: () => ({
+    meta: [
+      { title: "About Us | The Litup Cafe" },
+      { name: "description", content: "Our story since 2018 — how The Litup Cafe became Hudson Lane's favorite neon lounge, BYOB hangout, and party spot." },
+    ],
+  }),
   component: AboutPage,
 });
 

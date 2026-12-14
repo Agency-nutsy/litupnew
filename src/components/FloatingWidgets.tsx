@@ -19,7 +19,7 @@ export function FloatingWidgets({ mapsLink, whatsappNumber }: FloatingWidgetsPro
         <MapPin className="w-5 h-5 sm:w-7 sm:h-7" />
       </a>
       <a
-        href={`https://wa.me/${whatsappNumber}`}
+        href={`https://wa.me/${whatsappNumber.replace(/[^0-9]/g, "")}`}
         target="_blank"
         rel="noreferrer"
         className="flex items-center justify-center w-11 h-11 sm:w-14 sm:h-14 bg-[#25D366] text-white rounded-full shadow-lg hover:scale-110 transition-transform hover:bg-[#1ebe5d]"

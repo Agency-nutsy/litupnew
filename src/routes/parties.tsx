@@ -6,6 +6,12 @@ import type { GalleryPhoto, RestaurantData } from "@/lib/restaurant-data";
 const rootRoute = getRouteApi("__root__");
 
 export const Route = createFileRoute("/parties")({
+  head: () => ({
+    meta: [
+      { title: "Parties, Birthdays & Private Events | The Litup Cafe" },
+      { name: "description", content: "Host kids' birthdays, adult DJ bashes, ring ceremonies, and college farewells at The Litup Cafe in Hudson Lane with custom decor and BYOB." },
+    ],
+  }),
   component: PartiesPage,
 });
 
